@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "VXrGClGWfuKikROnb/nC+aJvbgMUrfHXeJ/UfPEV1xw=",
+  "Source": "backend-user",
+  "BasePath": "_content/backend-user",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

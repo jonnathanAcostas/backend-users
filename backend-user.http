@@ -1,0 +1,38 @@
+@backend_user_HostAddress = https://localhost:7258
+
+### PASO 1: Crear un usuario (POST)
+# @name create_response
+POST {{backend_user_HostAddress}}/users
+Content-Type: application/json
+Accept: application/json
+
+{
+  "firstName": "Juan",
+  "lastName": "Pérez",
+  "email": "juan.perez@example.com"
+}
+
+### PASO 2: Ver todos los usuarios (GET /users)
+# Ejecuta esto después del POST para ver el usuario creado
+GET {{backend_user_HostAddress}}/users
+Accept: application/json
+
+### PASO 3: Obtener usuario por ID (GET /users/{id})
+# Reemplaza el GUID manualmente o usa la variable después de crear
+GET {{backend_user_HostAddress}}/users/{{create_response.response.body.$.id}}
+Accept: application/json
+
+### PASO 4: Crear otro usuario para probar
+POST {{backend_user_HostAddress}}/users
+Content-Type: application/json
+Accept: application/json
+
+{
+  "firstName": "María",
+  "lastName": "García",
+  "email": "maria.garcia@example.com"
+}
+
+### PASO 5: Eliminar usuario por ID
+# Reemplaza el GUID manualmente
+DELETE {{backend_user_HostAddress}}/users/00000000-0000-0000-0000-000000000000
